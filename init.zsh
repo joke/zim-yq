@@ -1,7 +1,6 @@
-((${+commands[yq]} || ${+commands[asdf]} && ${+functions[_direnv_hook]})) && () {
+((${+commands[yq]})) && () {
 
-  local command=${commands[yq]:-"$(${commands[asdf]} which yq 2>/dev/null)"}
-  [[ -z $command ]] && return 1
+  local command=${commands[yq]}
 
   local compfile=$1/functions/_yq
   if [[ ! -e $compfile || $compfile -ot $command ]]; then
